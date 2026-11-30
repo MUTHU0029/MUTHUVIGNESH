@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { motion, useMotionValueEvent, useScroll, useSpring, useTransform } from 'framer-motion'
+import { motion, useMotionValueEvent, useReducedMotion, useScroll, useSpring, useTransform } from 'framer-motion'
 import Hero3DScene from './Hero3DScene.jsx'
 import projectGrain from './assets/project-grain-photo.jpg'
 import projectAlert from './assets/project-alert-photo.jpg'
@@ -108,8 +108,27 @@ function LayerStackSection({ id, eyebrow, heading, hint, layers }) {
 function App() {
   const [menuOpen, setMenuOpen] = useState(false)
   const projectsTrackRef = useRef(null)
+  const educationPathRef = useRef(null)
+  const reduceMotion = useReducedMotion()
   const { scrollYProgress } = useScroll()
+  const { scrollYProgress: educationScrollProgress } = useScroll({
+    target: educationPathRef,
+    offset: ['start 80%', 'end 35%']
+  })
   const scrollProgress = useSpring(scrollYProgress, { stiffness: 180, damping: 28, restDelta: 0.001 })
+  const educationPathProgress = useSpring(educationScrollProgress, { stiffness: 90, damping: 24, restDelta: 0.001 })
+  const revealInDepth = (delay = 0) => ({
+    initial: reduceMotion ? false : { opacity: 0, y: 42, rotateX: 9, scale: 0.96 },
+    whileInView: { opacity: 1, y: 0, rotateX: 0, scale: 1 },
+    viewport: { once: true, amount: 0.25 },
+    transition: { duration: 0.7, delay, ease: [0.2, 0.75, 0.25, 1] }
+  })
+  const revealEducation = (delay = 0) => ({
+    initial: reduceMotion ? false : { opacity: 0, x: -28 },
+    whileInView: { opacity: 1, x: 0 },
+    viewport: { once: true, amount: 0.3 },
+    transition: { duration: 0.65, delay, ease: [0.2, 0.75, 0.25, 1] }
+  })
 
   useEffect(() => {
     const track = projectsTrackRef.current
@@ -313,7 +332,7 @@ function App() {
               aria-label="Project showcase"
               tabIndex={0}
             >
-              <motion.article className="project-card featured" {...fade}>
+              <motion.article className="project-card featured" {...revealInDepth()}>
                 <div className="project-art" data-scroll-3d><img className="project-illustration" src={projectGrain} alt="Close-up view of harvested wheat grains" /></div>
                 <div className="project-body">
                   <div className="project-category">Embedded Systems | IoT | Agriculture Technology</div>
@@ -328,7 +347,7 @@ function App() {
                 </div>
               </motion.article>
 
-              <motion.article className="project-card" {...fade}>
+              <motion.article className="project-card" {...revealInDepth()}>
                 <div className="project-art" data-scroll-3d><img className="project-illustration" src={projectAlert} alt="Modern vehicle dashboard and in-car navigation system" /></div>
                 <div className="project-body">
                   <div className="project-category">Embedded Systems | IoT | Vehicle Safety</div>
@@ -339,7 +358,7 @@ function App() {
                 </div>
               </motion.article>
 
-              <motion.article className="project-card" {...fade}>
+              <motion.article className="project-card" {...revealInDepth()}>
                 <div className="project-art" data-scroll-3d><img className="project-illustration" src={projectRobot} alt="Mobile inspection robot with cameras and environmental sensors" /></div>
                 <div className="project-body">
                   <div className="project-category">Robotics | Embedded Systems | Remote Control</div>
@@ -383,7 +402,11 @@ function App() {
                 [BadgeCheck,'Innovsense 2025 Winner','Best Genesis Product Category'],
                 [CircuitBoard,'IEEE Funded Project','Contributing to an IEEE-funded project focused on smart grain storage monitoring'],
                 [Radio,'IEEE Executive Member','Electron Devices Society, KPRIET Student Branch']
-              ].map(([Icon,title,text]) => <div className="achievement-card" key={title}><Icon/><h3>{title}</h3><p>{text}</p></div>)}
+              ].map(([Icon,title,text], index) => (
+                <motion.article className="achievement-card" key={title} {...revealInDepth(index * 0.08)}>
+                  <Icon/><h3>{title}</h3><p>{text}</p>
+                </motion.article>
+              ))}
             </motion.div>
             <div className="certification-grid certification-editorial">
               <motion.div className="certification-heading" {...fade}>
@@ -396,11 +419,11 @@ function App() {
                   'NPTEL – Industry 4.0 and IIoT',
                   'MongoDB Associate Developer',
                   'Hackerrank - Problem solving, Python, Java'
-                ].map(cert => (
-                  <div className="cert" key={cert}>
+                ].map((cert, index) => (
+                  <motion.div className="cert" key={cert} {...revealInDepth(index * 0.07)}>
                     <BookOpen />
                     <span>{cert}</span>
-                  </div>
+                  </motion.div>
                 ))}
               </motion.div>
             </div>
@@ -414,24 +437,30 @@ function App() {
                 <div className="eyebrow">Education</div>
                 <h2 className="section-heading">Academic <span>foundation.</span></h2>
               </motion.div>
-              <motion.div className="education-content" {...fade}>
-                <article className="education-item">
+              <div className="education-content" ref={educationPathRef}>
+                <div className="education-path" aria-hidden="true">
+                  <motion.span
+                    className="education-path-progress"
+                    style={{ scaleY: reduceMotion ? 1 : educationPathProgress }}
+                  />
+                </div>
+                <motion.article className="education-item" {...revealEducation()}>
                   <GraduationCap />
                   <div>
                     <h3>KPR Institute of Engineering and Technology</h3>
                     <p>B.E. Electronics and Communication Engineering</p>
                     <strong>2023 – 2027</strong>
                   </div>
-                </article>
-                <article className="education-item">
+                </motion.article>
+                <motion.article className="education-item" {...revealEducation(0.12)}>
                   <Calendar />
                   <div>
                     <h3>Infant Jesus Matriculation HSS</h3>
                     <p>HSC — 2022–2023</p>
                     <p>SSLC — 2020–2021</p>
                   </div>
-                </article>
-              </motion.div>
+                </motion.article>
+              </div>
             </div>
           </div>
         </section>
