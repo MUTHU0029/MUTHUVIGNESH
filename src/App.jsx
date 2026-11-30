@@ -243,7 +243,7 @@ function App() {
             {navItems.map((item) => (
               <a key={item} href={`#${item.toLowerCase()}`} onClick={(event) => handleNavClick(event, item)}>{item}</a>
             ))}
-            <a className="nav-resume" href="/Muthu-Vignesh-Resume.pdf" download>
+            <a className="nav-resume" href="/MUTHUVIGNESH K.pdf" download>
               <Download size={15} /> Resume
             </a>
           </div>
@@ -266,7 +266,7 @@ function App() {
             <p className="hero-copy">I’m Muthu Vignesh, an Electronics and Communication Engineering student passionate about developing embedded systems, firmware, IoT applications, and robotics solutions that solve real-world problems.</p>
             <div className="hero-actions">
               <a className="btn btn-primary" href="#projects">Explore My Work <ArrowRight size={16}/></a>
-              <a className="btn btn-secondary" href="/Muthu-Vignesh-Resume.pdf" download><Download size={16}/> Download Resume</a>
+              <a className="btn btn-secondary" href="/MUTHUVIGNESH K.pdf" download><Download size={16}/> Download Resume</a>
             </div>
             <div className="social-row">
               <a className="icon-link" href={socialLinks.github} target="_blank" rel="noreferrer" aria-label="GitHub">
