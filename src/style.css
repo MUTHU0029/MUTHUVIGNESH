@@ -626,6 +626,7 @@ body::before {
 }
 
 .hero-copy {
+  position: relative;
   max-width: 590px;
   font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
   font-size: 15px;
@@ -633,11 +634,25 @@ body::before {
   color: #9daab4;
 }
 
+.hero-copy-reserve {
+  display: block;
+  visibility: hidden;
+}
+
+.hero-copy-typed {
+  position: absolute;
+  inset: 0;
+}
+
+.hero-copy-word {
+  white-space: nowrap;
+}
+
 .hero-copy .typing-cursor {
   display: inline-block;
   width: 2px;
   height: 1em;
-  margin-left: 3px;
+  margin-left: -2px;
   vertical-align: -0.12em;
   background: #536f91;
   animation: hero-cursor-blink 0.8s steps(1, end) infinite;

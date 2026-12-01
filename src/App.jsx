@@ -271,6 +271,30 @@ function App() {
     })
   }
 
+  let heroCharacterIndex = 0
+  const heroCopySegments = heroParagraph.split(/(\s+)/).map((word, wordIndex) => {
+    const wordStart = heroCharacterIndex
+    heroCharacterIndex += word.length
+
+    return (
+      <span className={/^\s+$/.test(word) ? undefined : 'hero-copy-word'} key={wordIndex}>
+        {word.split('').map((character, index) => {
+          const currentIndex = wordStart + index
+
+          return (
+            <span
+              key={index}
+              style={{ visibility: currentIndex < heroText.length ? 'visible' : 'hidden' }}
+            >
+              {character}
+              {!reduceMotion && currentIndex + 1 === heroText.length && <span className="typing-cursor" />}
+            </span>
+          )
+        })}
+      </span>
+    )
+  })
+
   return (
     <>
       <motion.div className="scroll-progress" style={{ scaleX: scrollProgress }} aria-hidden="true" />
@@ -302,8 +326,11 @@ function App() {
               <span className="hero-heading-line hero-heading-accent">&amp; Software.</span>
             </h1>
             <p className="hero-copy" aria-label={heroParagraph}>
-              <span aria-hidden="true">{heroText}</span>
-              {!reduceMotion && <span className="typing-cursor" aria-hidden="true" />}
+              <span className="hero-copy-reserve" aria-hidden="true">{heroParagraph}</span>
+              <span className="hero-copy-typed" aria-hidden="true">
+                {heroText.length === 0 && !reduceMotion && <span className="typing-cursor" />}
+                {heroCopySegments}
+              </span>
             </p>
             <div className="hero-actions">
               <a className="btn btn-primary" href="#projects">Explore My Work <ArrowRight size={16}/></a>
