@@ -107,6 +107,8 @@ function LayerStackSection({ id, eyebrow, heading, hint, layers }) {
 
 function App() {
   const [menuOpen, setMenuOpen] = useState(false)
+  const heroParagraph = 'I’m Muthuvignesh, an Electronics and Communication Engineering student passionate about developing embedded systems, firmware, IoT applications, and robotics solutions that solve real-world problems.'
+  const [heroText, setHeroText] = useState('')
   const projectsTrackRef = useRef(null)
   const educationPathRef = useRef(null)
   const reduceMotion = useReducedMotion()
@@ -129,6 +131,42 @@ function App() {
     viewport: { once: true, amount: 0.3 },
     transition: { duration: 0.65, delay, ease: [0.2, 0.75, 0.25, 1] }
   })
+
+  useEffect(() => {
+    if (reduceMotion) {
+      setHeroText(heroParagraph)
+      return undefined
+    }
+
+    let characterIndex = 0
+    let timeoutId
+    setHeroText('')
+
+    const typeNextCharacter = () => {
+      characterIndex += 1
+      setHeroText(heroParagraph.slice(0, characterIndex))
+      if (characterIndex < heroParagraph.length) {
+        const previousCharacter = heroParagraph[characterIndex - 1]
+        const nextCharacter = heroParagraph[characterIndex]
+        let delay = 20 + Math.random() * 28
+
+        if (/[,.]/.test(previousCharacter)) {
+          delay += 60 + Math.random() * 90
+        } else if (previousCharacter === ' ') {
+          delay *= 0.65
+        } else if (/[A-Z]/.test(nextCharacter)) {
+          delay += 8
+        } else if (Math.random() < 0.025) {
+          delay += 90 + Math.random() * 120
+        }
+
+        timeoutId = window.setTimeout(typeNextCharacter, delay)
+      }
+    }
+
+    timeoutId = window.setTimeout(typeNextCharacter, 350)
+    return () => window.clearTimeout(timeoutId)
+  }, [heroParagraph, reduceMotion])
 
   useEffect(() => {
     const track = projectsTrackRef.current
@@ -263,7 +301,10 @@ function App() {
               <span className="hero-heading-line hero-heading-accent">Bridging Hardware</span>
               <span className="hero-heading-line hero-heading-accent">&amp; Software.</span>
             </h1>
-            <p className="hero-copy">I’m Muthu Vignesh, an Electronics and Communication Engineering student passionate about developing embedded systems, firmware, IoT applications, and robotics solutions that solve real-world problems.</p>
+            <p className="hero-copy" aria-label={heroParagraph}>
+              <span aria-hidden="true">{heroText}</span>
+              {!reduceMotion && <span className="typing-cursor" aria-hidden="true" />}
+            </p>
             <div className="hero-actions">
               <a className="btn btn-primary" href="#projects">Explore My Work <ArrowRight size={16}/></a>
               <a className="btn btn-secondary" href="/MUTHUVIGNESH K.pdf" download><Download size={16}/> Download Resume</a>

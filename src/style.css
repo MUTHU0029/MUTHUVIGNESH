@@ -633,6 +633,21 @@ body::before {
   color: #9daab4;
 }
 
+.hero-copy .typing-cursor {
+  display: inline-block;
+  width: 2px;
+  height: 1em;
+  margin-left: 3px;
+  vertical-align: -0.12em;
+  background: #536f91;
+  animation: hero-cursor-blink 0.8s steps(1, end) infinite;
+}
+
+@keyframes hero-cursor-blink {
+  0%, 49% { opacity: 1; }
+  50%, 100% { opacity: 0; }
+}
+
 .engineering-stage {
   border-radius: 0;
   border-width: 1px 0;
